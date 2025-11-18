@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome 图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        accent: '#10B981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient {
+                background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary flex items-center">
+                <i class="fa fa-code mr-2"></i>
+                <span>DevPortfolio</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="font-medium hover:text-primary transition-colors">关于我</a>
+                <a href="#projects" class="font-medium hover:text-primary transition-colors">项目作品</a>
+                <a href="#skills" class="font-medium hover:text-primary transition-colors">技能特长</a>
+                <a href="#contact" class="font-medium hover:text-primary transition-colors">联系我</a>
+            </div>
+            <button class="md:hidden text-gray-700 focus:outline-none" id="menu-toggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white shadow-md absolute w-full" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#about" class="font-medium hover:text-primary transition-colors py-2">关于我</a>
+                <a href="#projects" class="font-medium hover:text-primary transition-colors py-2">项目作品</a>
+                <a href="#skills" class="font-medium hover:text-primary transition-colors py-2">技能特长</a>
+                <a href="#contact" class="font-medium hover:text-primary transition-colors py-2">联系我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-shadow">你好，我是开发者</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+                专注于创建优雅、高效的 Web 应用和用户体验
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#projects" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors shadow-lg">
+                    查看我的作品
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors">
+                    联系我
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">关于我</h2>
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/3">
+                    <div class="rounded-full overflow-hidden shadow-xl w-64 h-64 mx-auto md:mx-0">
+                        <img src="https://picsum.photos/id/1/600/600" alt="个人头像" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="md:w-2/3">
+                    <h3 class="text-2xl font-semibold mb-4">我是一名全栈开发者</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        拥有 5 年的 Web 开发经验，擅长前端和后端技术。我热爱创建既美观又功能强大的网站和应用程序，
+                        注重用户体验和代码质量。在我的职业生涯中，我参与了多个项目的开发，从个人博客到企业级应用。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        我不断学习新技术和框架，以保持在快速变化的技术领域中的竞争力。我相信持续学习是成功的关键。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium">
+                            <i class="fa fa-envelope mr-2"></i> example@domain.com
+                        </span>
+                        <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium">
+                            <i class="fa fa-phone mr-2"></i> +86 123 4567 8910
+                        </span>
+                        <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm font-medium">
+                            <i class="fa fa-map-marker mr-2"></i> 中国，北京
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目作品 -->
+    <section id="projects" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">项目作品</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 项目 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/26/800/600" alt="项目截图" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">电子商务网站</h3>
+                        <p class="text-gray-600 mb-4">
+                            一个功能齐全的在线购物平台，支持产品浏览、购物车、结账和支付集成。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">React</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Node.js</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">MongoDB</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                <i class="fa fa-github mr-1"></i> 代码
+                            </a>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                <i class="fa fa-external-link mr-1"></i> 演示
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 项目 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/96/800/600" alt="项目截图" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">任务管理应用</h3>
+                        <p class="text-gray-600 mb-4">
+                            一个直观的任务管理工具，支持创建、分配和跟踪任务进度，提高团队生产力。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Vue.js</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Firebase</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Tailwind CSS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                <i class="fa fa-github mr-1"></i> 代码
+                            </a>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                <i class="fa fa-external-link mr-1"></i> 演示
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 项目 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/60/800/600" alt="项目截图" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">个人博客系统</h3>
+                        <p class="text-gray-600 mb-4">
+                            一个功能丰富的博客平台，支持 markdown 编辑、标签分类、评论系统和用户认证。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Django</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Bootstrap</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">PostgreSQL</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                <i class="fa fa-github mr-1"></i> 代码
+                            </a>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                <i class="fa fa-external-link mr-1"></i> 演示
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能特长 -->
+    <section id="skills" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">技能特长</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- 技术技能 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                        <i class="fa fa-code text-primary mr-3"></i> 技术技能
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">前端开发</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">后端开发</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">移动开发</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">UI/UX 设计</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具与框架 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                        <i class="fa fa-cogs text-primary mr-3"></i> 工具与框架
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-html5 text-orange-500 text-2xl mr-3"></i>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-css3 text-blue-500 text-2xl mr-3"></i>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-js text-yellow-500 text-2xl mr-3"></i>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-react text-blue-400 text-2xl mr-3"></i>
+                            <span>React</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-nodejs text-green-500 text-2xl mr-3"></i>
+                            <span>Node.js</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-database text-purple-500 text-2xl mr-3"></i>
+                            <span>MongoDB</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-git text-red-500 text-2xl mr-3"></i>
+                            <span>Git</span>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex items-center">
+                            <i class="fa fa-terminal text-gray-700 text-2xl mr-3"></i>
+                            <span>Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">联系我</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 联系信息 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">联系方式</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-lg mb-1">电子邮件</h4>
+                                <p class="text-gray-600">example@domain.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-phone text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-lg mb-1">电话</h4>
+                                <p class="text-gray-600">+86 123 4567 8910</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-map-marker text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-lg mb-1">地址</h4>
+                                <p class="text-gray-600">中国，北京市朝阳区某某路88号</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-clock-o text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-lg mb-1">工作时间</h4>
+                                <p class="text-gray-600">周一至周五: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 社交媒体 -->
+                    <div class="mt-10">
+                        <h3 class="text-xl font-semibold mb-4">关注我</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 text-primary p-3 rounded-full transition-colors">
+                                <i class="fa fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 text-primary p-3 rounded-full transition-colors">
+                                <i class="fa fa-linkedin text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 text-primary p-3 rounded-full transition-colors">
+                                <i class="fa fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 text-primary p-3 rounded-full transition-colors">
+                                <i class="fa fa-instagram text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 联系表单 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">发送消息</h3>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="您的姓名">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">电子邮件</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="您的电子邮件">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">主题</label>
+                            <input type="text" id="subject" name="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="消息主题">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">消息</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="您的消息内容"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-lg">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-code mr-2"></i> DevPortfolio
+                    </h3>
+                    <p class="text-gray-400 mb-6">
+                        专注于创建优雅、高效的 Web 应用和用户体验，为您的业务提供专业的技术解决方案。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">关于我</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition-colors">项目作品</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-white transition-colors">技能特长</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">联系我</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-envelope mr-2"></i>
+                            <span>example@domain.com</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-phone mr-2"></i>
+                            <span>+86 123 4567 8910</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span>中国，北京市朝阳区某某路88号</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 DevPortfolio. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // 表单提交处理
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您的留言！我会尽快回复您。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
